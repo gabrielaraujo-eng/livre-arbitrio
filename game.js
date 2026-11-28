@@ -12,9 +12,12 @@ import {
 } from './brain.js?v=dd7a982';
 
 const STORAGE_KEY = 'a-proxima-jogada-v1';
+const THEME_STORAGE_KEY = 'a-proxima-jogada-theme-v1';
 const $ = (selector) => document.querySelector(selector);
 const buttons = [...document.querySelectorAll('[data-move]')];
 const result = $('#round-result');
+const themeToggle = $('#theme-toggle');
+const themeToggleLabel = $('#theme-toggle-label');
 
 function validRecord(record) {
   return record && MOVES.includes(record.player) && MOVES.includes(record.ai)
@@ -80,6 +83,29 @@ function renderProgress() {
   $('#model-status').textContent = game.rounds === 0
     ? 'Primeira rodada'
     : game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
+}
+
+function readTheme() {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function setTheme(theme) {
+  const isDark = theme === 'dark';
+  const selectedTheme = isDark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = selectedTheme;
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', `Ativar tema ${isDark ? 'claro' : 'escuro'}`);
+  themeToggleLabel.textContent = isDark ? 'Claro' : 'Escuro';
+  $('meta[name="theme-color"]').content = isDark ? '#211f1a' : '#f5f1e8';
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+  } catch {
+    // O tema selecionado continua aplicado mesmo sem armazenamento local.
+  }
 }
 
 function showRound(playerMove) {
@@ -174,11 +200,20 @@ buttons.forEach((button) => {
   button.addEventListener('click', () => showRound(button.dataset.move));
 });
 $('#reset-game').addEventListener('click', resetGame);
+themeToggle.addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+setTheme(readTheme());
 
 document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const moveForKey = { '1': 'pedra', '2': 'papel', '3': 'tesoura' };
-  const move = moveForKey[event.key];
+  const isTyping = event.target instanceof Element
+    && event.target.closest('input, textarea, select, [contenteditable="true"]');
+  if (event.altKey || event.ctrlKey || event.metaKey || isTyping) return;
+  const moveForKey = {
+    '1': 'pedra', '2': 'papel', '3': 'tesoura',
+    Numpad1: 'pedra', Numpad2: 'papel', Numpad3: 'tesoura'
+  };
+  const move = moveForKey[event.key] ?? moveForKey[event.code];
   if (move) {
     event.preventDefault();
     showRound(move);

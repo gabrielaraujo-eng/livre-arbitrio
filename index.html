@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,8 +7,8 @@
     <meta name="description" content="Pedra, papel e tesoura. Você escolhe. A IA tenta prever a próxima jogada." />
     <title>Livre-arbítrio — Pedra, Papel, Tesoura</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./style.css?v=20261128" />
-    <script type="module" src="./game.js?v=20261128"></script>
+    <link rel="stylesheet" href="./style.css?v=20261128-2" />
+    <script type="module" src="./game.js?v=20261128-2"></script>
   </head>
   <body>
     <main class="screen">
@@ -27,7 +27,12 @@
           </div>
           <button class="reset-button" id="reset-game" type="button" aria-label="Reiniciar partida e aprendizado">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v7h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Reiniciar</span>
+            <span class="header-button-label">Reiniciar</span>
+          </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 13.1A8.6 8.6 0 0 1 10.9 3.2a8.6 8.6 0 1 0 9.9 9.9Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="header-button-label" id="theme-toggle-label">Escuro</span>
           </button>
         </div>
       </header>
@@ -41,9 +46,10 @@
 
         <h1 id="game-title">Pedra, papel,<br /><span>tesoura?</span></h1>
         <p class="instruction" id="instruction">Escolhe uma. Eu tento adivinhar a sua próxima jogada.</p>
+        <p class="keyboard-hint">Atalhos: <kbd>1</kbd> Pedra · <kbd>2</kbd> Papel · <kbd>3</kbd> Tesoura</p>
 
         <div class="choices" role="group" aria-label="Escolha pedra, papel ou tesoura">
-          <button class="choice" type="button" data-move="pedra" aria-label="Escolher pedra">
+          <button class="choice" type="button" data-move="pedra" aria-label="Escolher pedra" aria-keyshortcuts="1">
             <span class="choice-number">01</span>
             <span class="choice-flags" aria-hidden="true"><span class="choice-flag flag-player">VOCÊ</span><span class="choice-flag flag-machine">IA</span></span>
             <span class="choice-art" aria-hidden="true">
@@ -52,7 +58,7 @@
             <span class="choice-name">Pedra</span>
           </button>
 
-          <button class="choice" type="button" data-move="papel" aria-label="Escolher papel">
+          <button class="choice" type="button" data-move="papel" aria-label="Escolher papel" aria-keyshortcuts="2">
             <span class="choice-number">02</span>
             <span class="choice-flags" aria-hidden="true"><span class="choice-flag flag-player">VOCÊ</span><span class="choice-flag flag-machine">IA</span></span>
             <span class="choice-art" aria-hidden="true">
@@ -61,7 +67,7 @@
             <span class="choice-name">Papel</span>
           </button>
 
-          <button class="choice" type="button" data-move="tesoura" aria-label="Escolher tesoura">
+          <button class="choice" type="button" data-move="tesoura" aria-label="Escolher tesoura" aria-keyshortcuts="3">
             <span class="choice-number">03</span>
             <span class="choice-flags" aria-hidden="true"><span class="choice-flag flag-player">VOCÊ</span><span class="choice-flag flag-machine">IA</span></span>
             <span class="choice-art" aria-hidden="true">
