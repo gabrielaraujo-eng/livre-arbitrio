@@ -9,7 +9,7 @@ import {
   predict,
   sanitiseBrainState,
   trimHistory
-} from './brain.js';
+} from './brain.js?v=dd7a982';
 
 const STORAGE_KEY = 'a-proxima-jogada-v1';
 const $ = (selector) => document.querySelector(selector);
