@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111511" />
+    <meta name="description" content="Pedra, papel e tesoura. Uma rede local aprende seus padrões — e deixa a pergunta no ar: quem escolheu a próxima jogada?" />
+    <title>A Próxima Jogada — um experimento sobre escolha</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/game.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="A Próxima Jogada — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 29.5 17.5 20 23 25.5 32 12" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="8" cy="29.5" r="3" fill="#d7f08a" />
+              <circle cx="17.5" cy="20" r="3" fill="#d7f08a" />
+              <circle cx="23" cy="25.5" r="3" fill="#d7f08a" />
+              <circle cx="32" cy="12" r="3" fill="#d7f08a" />
+            </svg>
+          </span>
+          <span class="brand-name">A PRÓXIMA<br /><b>JOGADA</b></span>
+        </a>
+
+        <div class="topbar-meta">
+          <span class="live-indicator" aria-hidden="true"></span>
+          <span>EXPERIMENTO LOCAL <span class="meta-divider">/</span> SEM SERVIDOR</span>
+        </div>
+
+        <button class="text-button" id="erase-memory" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m-6 0 .7 10h6.6L14 6M8.5 9v4M11.5 9v4" /></svg>
+          <span>Apagar memória</span>
+        </button>
+      </header>
+
+      <main id="inicio">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-index">ENSAIO Nº 01</span><span class="eyebrow-rule"></span><span>O HÁBITO DE ESCOLHER</span></p>
+            <h1 id="page-title">Você escolhe.<br /><em>Ela calcula.</em></h1>
+            <p class="intro-text">Pedra, papel e tesoura parecem simples. Até alguém começar a perceber o que você faz <i>depois</i> de cada escolha.</p>
+            <p class="intro-footnote"><span class="tiny-cross" aria-hidden="true">✳</span> Não é leitura de mente. É um palpite construído a partir do seu histórico.</p>
+          </div>
+
+          <aside class="observer-card" aria-labelledby="observer-title">
+            <div class="observer-heading">
+              <span class="observer-index">01</span>
+              <span id="observer-title">REGISTRO DO OBSERVADOR</span>
+              <span class="observer-dot" aria-hidden="true"></span>
+            </div>
+            <div class="observer-metrics">
+              <div class="metric-line"><span>Palpites avaliados</span><strong id="stat-count">0</strong></div>
+              <div class="metric-line"><span>Acertos do conjunto</span><strong id="stat-accuracy">—</strong></div>
+            </div>
+            <div class="accuracy-track" role="progressbar" aria-label="Acurácia recente da previsão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="accuracy-fill"></span>
+              <span class="chance-marker" aria-hidden="true"></span>
+            </div>
+            <div class="track-caption"><span>0%</span><span>33% <i>acaso</i></span><span>100%</span></div>
+            <p class="observer-note" id="sample-note">Ainda sem amostra. Uma escolha aleatória acerta, em média, 1 de cada 3 vezes.</p>
+          </aside>
+        </section>
+
+        <section class="play-card" aria-labelledby="play-title">
+          <div class="play-card-top">
+            <div>
+              <p class="section-kicker"><span class="kicker-line"></span> A DECISÃO É SUA</p>
+              <h2 id="play-title">Qual vai ser?</h2>
+              <p class="play-lede">Escolha antes de ver o palpite. O computador já decidiu como responder.</p>
+            </div>
+            <div class="round-stamp" aria-label="Rodada atual">
+              <span>RODADA</span>
+              <strong id="round-number">01</strong>
+            </div>
+          </div>
+
+          <div class="score-strip" aria-label="Placar">
+            <div class="score-cell"><span>VOCÊ</span><strong id="score-player">0</strong></div>
+            <div class="score-divider" aria-hidden="true"></div>
+            <div class="score-cell score-draw"><span>EMPATE</span><strong id="score-draw">0</strong></div>
+            <div class="score-divider" aria-hidden="true"></div>
+            <div class="score-cell score-machine"><span>ELA</span><strong id="score-machine">0</strong></div>
+            <span class="score-caption">PLACAR DA SESSÃO</span>
+          </div>
+
+          <div class="choice-area" id="choice-area" role="group" aria-label="Escolha pedra, papel ou tesoura">
+            <button class="choice-button" type="button" data-move="pedra" aria-label="Escolher pedra">
+              <span class="choice-index">01</span>
+              <span class="choice-icon" data-icon="pedra" aria-hidden="true"></span>
+              <span class="choice-label">Pedra</span>
+              <span class="choice-hint">Firmeza</span>
+              <span class="choice-action" aria-hidden="true">ESCOLHER <b>↗</b></span>
+            </button>
+            <button class="choice-button" type="button" data-move="papel" aria-label="Escolher papel">
+              <span class="choice-index">02</span>
+              <span class="choice-icon" data-icon="papel" aria-hidden="true"></span>
+              <span class="choice-label">Papel</span>
+              <span class="choice-hint">Cobertura</span>
+              <span class="choice-action" aria-hidden="true">ESCOLHER <b>↗</b></span>
+            </button>
+            <button class="choice-button" type="button" data-move="tesoura" aria-label="Escolher tesoura">
+              <span class="choice-index">03</span>
+              <span class="choice-icon" data-icon="tesoura" aria-hidden="true"></span>
+              <span class="choice-label">Tesoura</span>
+              <span class="choice-hint">Precisão</span>
+              <span class="choice-action" aria-hidden="true">ESCOLHER <b>↗</b></span>
+            </button>
+          </div>
+
+          <div class="choice-footer">
+            <p id="instruction" aria-live="polite">Escolha sem tentar adivinhar o que ela espera.</p>
+            <span><kbd>1</kbd> pedra <span class="footer-dot">·</span> <kbd>2</kbd> papel <span class="footer-dot">·</span> <kbd>3</kbd> tesoura</span>
+          </div>
+
+          <section class="round-result" id="round-result" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-divider"><span>REGISTRO DA RODADA</span><span id="result-badge" class="result-badge">—</span></div>
+            <div class="versus-board">
+              <div class="revealed-move player-reveal">
+                <span class="reveal-label">SUA ESCOLHA</span>
+                <span class="revealed-icon" id="player-reveal-icon" aria-hidden="true"></span>
+                <strong id="player-reveal-name">—</strong>
+              </div>
+              <div class="versus-symbol" aria-hidden="true"><span>VS</span></div>
+              <div class="revealed-move machine-reveal">
+                <span class="reveal-label">RESPOSTA DELA</span>
+                <span class="revealed-icon" id="machine-reveal-icon" aria-hidden="true"></span>
+                <strong id="machine-reveal-name">—</strong>
+              </div>
+            </div>
+
+            <div class="analysis-row">
+              <div class="prediction-card">
+                <div class="prediction-heading">
+                  <span class="prediction-mark" aria-hidden="true">↗</span>
+                  <div><span class="reveal-label">PALPITE REGISTRADO ANTES DO CLIQUE</span><strong id="prediction-name">Ainda sem palpite</strong></div>
+                  <span class="confidence-tag" id="confidence-tag">—</span>
+                </div>
+                <div class="probability-list" id="probability-list" aria-label="Distribuição estimada do palpite"></div>
+                <p class="prediction-footnote" id="prediction-footnote"></p>
+              </div>
+              <blockquote class="reflection-card">
+                <span class="reflection-quote" aria-hidden="true">“</span>
+                <p id="reflection-text">Cada escolha deixa um rastro.</p>
+                <cite>NOTA DO OBSERVADOR <span id="reflection-index">01</span></cite>
+              </blockquote>
+            </div>
+          </section>
+        </section>
+
+        <section class="below-grid" aria-label="Sobre o experimento e o histórico">
+          <article class="method-card">
+            <p class="section-kicker"><span class="kicker-line"></span> O QUE ESTÁ ACONTECENDO</p>
+            <h2>Ela aprende padrões.<br /><em>Não lê pensamentos.</em></h2>
+            <p>Uma rede neural pequena e outros previsores observam suas jogadas, as sequências e o que você costuma fazer depois de ganhar, perder ou empatar. Cada modelo recebe mais ou menos peso conforme acerta — e erra. Se você jogar de forma realmente aleatória, porém, não há padrão para aprender: a máquina também precisa apostar.</p>
+            <div class="method-tags" aria-label="Sinais analisados">
+              <span>SEQUÊNCIAS</span><span>REAÇÕES</span><span>REDE NEURAL</span><span>ACASO</span>
+            </div>
+            <p class="privacy-note"><span class="privacy-lock" aria-hidden="true">⌑</span> Tudo fica neste navegador. Nenhuma jogada é enviada para a internet.</p>
+          </article>
+
+          <aside class="history-card" aria-labelledby="history-title">
+            <div class="history-heading">
+              <div><p class="section-kicker"><span class="kicker-line"></span> VESTÍGIOS</p><h2 id="history-title">Últimas jogadas</h2></div>
+              <span class="history-total" id="history-total">0</span>
+            </div>
+            <ol class="history-list" id="history-list">
+              <li class="history-empty">A primeira escolha ainda está por vir.</li>
+            </ol>
+            <p class="history-caption">AS MAIS RECENTES FICAM NO TOPO</p>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>UM EXPERIMENTO SOBRE PREVISÃO E ESCOLHA</span>
+        <span class="footer-center-mark" aria-hidden="true">✳</span>
+        <span>HTML · CSS · JAVASCRIPT <b>— SEM DEPENDÊNCIAS</b></span>
+      </footer>
+    </div>
+
+    <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <div class="dialog-mark" aria-hidden="true">↺</div>
+      <p class="section-kicker"><span class="kicker-line"></span> APAGAR REGISTRO</p>
+      <h2 id="reset-title">Apagar o que<br /><em>ela aprendeu?</em></h2>
+      <p id="reset-description">Isso apaga o histórico, o placar e os pesos aprendidos neste navegador. A próxima partida começa do zero.</p>
+      <div class="dialog-actions">
+        <button class="dialog-cancel" id="cancel-reset" type="button">Manter memória</button>
+        <button class="dialog-confirm" id="confirm-reset" type="button">Apagar tudo</button>
+      </div>
+    </dialog>
+
+    <noscript><p class="noscript-message">Este jogo precisa de JavaScript ativado para aprender com as suas jogadas.</p></noscript>
+  </body>
+</html>
