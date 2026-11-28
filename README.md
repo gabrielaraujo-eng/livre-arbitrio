@@ -1,16 +1,16 @@
-# A Próxima Jogada
+# Livre-arbítrio
 
-Jogo estático de Pedra, Papel e Tesoura feito com **HTML, CSS e JavaScript puros**. Não usa bibliotecas, build, conta, API ou servidor de jogo. O navegador guarda a partida e o aprendizado em `localStorage`; nada é enviado para fora do dispositivo.
+Pedra, Papel e Tesoura em uma única tela, feito com HTML, CSS e JavaScript puros. A interface mostra apenas o título, o placar e as três jogadas; depois de cada escolha, revela o palpite e o resultado na mesma tela.
+
+Não há dependências, build, API ou servidor de jogo. O aprendizado fica no armazenamento local do navegador.
 
 ## Como a IA aprende
 
-A previsão é feita no navegador, antes de cada escolha, mas só é revelada depois que a pessoa joga. Uma pequena rede neural feed-forward recebe até cinco rodadas anteriores (jogadas, resposta do computador e resultado), treina online com gradiente descendente e estima probabilidades para Pedra, Papel e Tesoura. Ela compõe oito previsores: frequência recente, repetição, transições de Markov, sequências que já apareceram, reações a situações passadas, resposta a ganhar/perder/empatar, ciclos e a rede neural. O peso dos previsores muda com seus palpites anteriores.
-
-A resposta do computador explora a jogada mais provável, mas mistura essa estratégia com escolhas aleatórias para não virar um padrão fácil de explorar. O painel mede os últimos 30 palpites do conjunto e mostra o palpite isolado da rede neural após cada rodada. A porcentagem é uma estimativa do modelo, não uma probabilidade calibrada nem certeza sobre a pessoa.
+Antes do clique, o jogo calcula um palpite sem mostrá-lo. Uma pequena rede neural feed-forward aprende com até cinco rodadas anteriores; outros previsores acompanham frequência, repetições, transições de Markov, sequências, reações, resultados e ciclos. Os pesos dos previsores se ajustam segundo o desempenho. Depois da escolha, o jogo revela a aposta principal e a estimativa do modelo. As jogadas e os pesos ficam no `localStorage` deste navegador.
 
 ## Limite honesto
 
-Pedra, Papel e Tesoura não tem uma solução de previsão equivalente ao xadrez. Contra uma pessoa que escolhe de maneira realmente aleatória, nenhum modelo consegue antecipar as jogadas de forma consistente; uma escolha uniforme acerta cerca de uma em três. A IA foi feita para aprender **padrões repetidos ou reações previsíveis**, não para prometer leitura de mente ou vitória garantida.
+Não existe um “Stockfish” para prever Pedra, Papel e Tesoura: contra escolhas realmente aleatórias, nenhum modelo prevê de forma consistente. A IA tenta explorar hábitos e padrões — sem prometer leitura de mente ou vitória garantida — e randomiza as próprias respostas para não ficar fácil de explorar.
 
 ## Testes
 
