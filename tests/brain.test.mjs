@@ -7,7 +7,7 @@ import {
   observe,
   outcomeFor,
   predict
-} from '../src/brain.js';
+} from '../brain.js';
 
 function record(player, ai = 'tesoura', outcome = 'win') {
   return { player, ai, outcome };
