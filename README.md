@@ -1,6 +1,16 @@
 # Livre-arbítrio
 
-Pedra, Papel e Tesoura em uma única tela, feito com HTML, CSS e JavaScript puros. A interface mostra apenas o título, o placar e as três jogadas; depois de cada escolha, revela o palpite e o resultado na mesma tela.
+> Pedra, papel e tesoura no navegador, contra uma IA que aprende seus padrões. Feito com HTML, CSS e JavaScript puros.
+
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/livre-arbitrio/">
+    <img src="./assets/social-banner-1200x675.png" alt="Banner de Livre-arbítrio: pedra, papel e tesoura diante da pergunta sobre o livre-arbítrio." width="100%" />
+  </a>
+</p>
+
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/livre-arbitrio/">▶ Jogar Livre-arbítrio</a></strong></p>
+
+O jogo mostra o título, o placar e as três jogadas; depois de cada escolha, revela o palpite e o resultado na mesma tela.
 
 Não há dependências, build, API ou servidor de jogo. O aprendizado fica no armazenamento local do navegador.
 
