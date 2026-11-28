@@ -49,6 +49,7 @@ let game = readState();
 let forecast = predict(game.history, game.brain);
 let machineMove = MOVES[chooseMachineMove(forecast)];
 let locked = false;
+let unlockTimer = null;
 
 function save() {
   try {
@@ -70,6 +71,15 @@ function argmax(values) {
     if (values[index] > values[best]) best = index;
   }
   return best;
+}
+
+function renderProgress() {
+  $('#score-player').textContent = String(game.scores.win);
+  $('#score-machine').textContent = String(game.scores.loss);
+  $('#round-number').textContent = String(game.rounds + 1).padStart(2, '0');
+  $('#model-status').textContent = game.rounds === 0
+    ? 'Primeira rodada'
+    : game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
 }
 
 function showRound(playerMove) {
@@ -96,10 +106,7 @@ function showRound(playerMove) {
   const predictedPercent = Math.round(savedForecast.probabilities[argmax(savedForecast.probabilities)] * 100);
   const correct = predictedMove === playerMove;
 
-  $('#score-player').textContent = String(game.scores.win);
-  $('#score-machine').textContent = String(game.scores.loss);
-  $('#round-number').textContent = String(game.rounds + 1).padStart(2, '0');
-  $('#model-status').textContent = game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
+  renderProgress();
 
   buttons.forEach((button) => {
     const isPlayer = button.dataset.move === playerMove;
@@ -131,15 +138,42 @@ function showRound(playerMove) {
   forecast = predict(game.history, game.brain);
   machineMove = MOVES[chooseMachineMove(forecast)];
 
-  window.setTimeout(() => {
+  unlockTimer = window.setTimeout(() => {
     locked = false;
     buttons.forEach((button) => { button.disabled = false; });
+    unlockTimer = null;
   }, 300);
+}
+
+function resetGame() {
+  window.clearTimeout(unlockTimer);
+  unlockTimer = null;
+  locked = false;
+  game = freshState();
+  forecast = predict(game.history, game.brain);
+  machineMove = MOVES[chooseMachineMove(forecast)];
+
+  buttons.forEach((button) => {
+    button.disabled = false;
+    delete button.dataset.player;
+    delete button.dataset.machine;
+    button.querySelector('.flag-player').classList.remove('is-visible');
+    button.querySelector('.flag-machine').classList.remove('is-visible');
+  });
+
+  $('#result-title').removeAttribute('data-outcome');
+  $('#result-title').textContent = '—';
+  $('#result-detail').textContent = '';
+  $('#reflection').textContent = 'Coincidência, hábito — ou escolha?';
+  result.hidden = true;
+  save();
+  renderProgress();
 }
 
 buttons.forEach((button) => {
   button.addEventListener('click', () => showRound(button.dataset.move));
 });
+$('#reset-game').addEventListener('click', resetGame);
 
 document.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -151,9 +185,4 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-$('#score-player').textContent = String(game.scores.win);
-$('#score-machine').textContent = String(game.scores.loss);
-$('#round-number').textContent = String(game.rounds + 1).padStart(2, '0');
-if (game.rounds > 0) {
-  $('#model-status').textContent = game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
-}
+renderProgress();

@@ -7,8 +7,8 @@
     <meta name="description" content="Pedra, papel e tesoura. Você escolhe. A IA tenta prever a próxima jogada." />
     <title>Livre-arbítrio — Pedra, Papel, Tesoura</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./style.css?v=dd7a982" />
-    <script type="module" src="./game.js?v=dd7a982"></script>
+    <link rel="stylesheet" href="./style.css?v=20261128" />
+    <script type="module" src="./game.js?v=20261128"></script>
   </head>
   <body>
     <main class="screen">
@@ -18,11 +18,17 @@
           <span>livre-arbítrio</span>
         </a>
 
-        <div class="scoreboard" aria-label="Placar da partida">
-          <span class="score-label">Placar</span>
-          <span class="score-side">Você <strong id="score-player">0</strong></span>
-          <span class="score-colon" aria-hidden="true">:</span>
-          <span class="score-side">IA <strong id="score-machine">0</strong></span>
+        <div class="topbar-actions">
+          <div class="scoreboard" aria-label="Placar da partida">
+            <span class="score-label">Placar</span>
+            <span class="score-side">Você <strong id="score-player">0</strong></span>
+            <span class="score-colon" aria-hidden="true">:</span>
+            <span class="score-side">IA <strong id="score-machine">0</strong></span>
+          </div>
+          <button class="reset-button" id="reset-game" type="button" aria-label="Reiniciar partida e aprendizado">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v7h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Reiniciar</span>
+          </button>
         </div>
       </header>
 
@@ -72,8 +78,11 @@
         </section>
       </section>
       <footer class="page-footer">
-        <span>Gabriel Lúcio</span>
-        <a href="https://github.com/gabrielaraujo-eng" target="_blank" rel="noopener noreferrer">github.com/gabrielaraujo-eng</a>
+        <span class="footer-credit">Gabriel Lúcio</span>
+        <a class="github-link" href="https://github.com/gabrielaraujo-eng" target="_blank" rel="noopener noreferrer">
+          <span>github.com/gabrielaraujo-eng</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </footer>
     </main>
   </body>
