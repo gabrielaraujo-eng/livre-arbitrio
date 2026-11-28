@@ -99,7 +99,7 @@ function showRound(playerMove) {
   $('#score-player').textContent = String(game.scores.win);
   $('#score-machine').textContent = String(game.scores.loss);
   $('#round-number').textContent = String(game.rounds + 1).padStart(2, '0');
-  $('#model-status').textContent = game.rounds < 4 ? 'ELA AINDA ESTÁ APRENDENDO' : `${game.rounds} JOGADAS OBSERVADAS`;
+  $('#model-status').textContent = game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
 
   buttons.forEach((button) => {
     const isPlayer = button.dataset.move === playerMove;
@@ -120,6 +120,12 @@ function showRound(playerMove) {
     ? 'Coincidência, hábito — ou escolha?'
     : 'Ela errou. Sua próxima escolha já pode ser outra.';
   result.hidden = false;
+  requestAnimationFrame(() => {
+    const bounds = result.getBoundingClientRect();
+    if (bounds.bottom > window.innerHeight || bounds.top < 0) {
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
 
   save();
   forecast = predict(game.history, game.brain);
@@ -149,5 +155,5 @@ $('#score-player').textContent = String(game.scores.win);
 $('#score-machine').textContent = String(game.scores.loss);
 $('#round-number').textContent = String(game.rounds + 1).padStart(2, '0');
 if (game.rounds > 0) {
-  $('#model-status').textContent = game.rounds < 4 ? 'ELA AINDA ESTÁ APRENDENDO' : `${game.rounds} JOGADAS OBSERVADAS`;
+  $('#model-status').textContent = game.rounds < 4 ? 'Ainda estou aprendendo' : `${game.rounds} jogadas observadas`;
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ecece7" />
+    <meta name="theme-color" content="#f5f1e8" />
     <meta name="description" content="Pedra, papel e tesoura. Você escolhe. A IA tenta prever a próxima jogada." />
     <title>Livre-arbítrio — Pedra, Papel, Tesoura</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -15,12 +15,12 @@
       <header class="topbar">
         <a class="wordmark" href="./" aria-label="Livre-arbítrio — início">
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M5 20 12 13l4 4 7-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="20" r="2.4" fill="currentColor"/><circle cx="12" cy="13" r="2.4" fill="currentColor"/><circle cx="16" cy="17" r="2.4" fill="currentColor"/><circle cx="23" cy="8" r="2.4" fill="currentColor"/></svg></span>
-          <span>LIVRE-ARBÍTRIO</span>
+          <span>livre-arbítrio</span>
         </a>
 
         <div class="scoreboard" aria-label="Placar da partida">
-          <span class="score-label">PLACAR</span>
-          <span class="score-side">VOCÊ <strong id="score-player">0</strong></span>
+          <span class="score-label">Placar</span>
+          <span class="score-side">Você <strong id="score-player">0</strong></span>
           <span class="score-colon" aria-hidden="true">:</span>
           <span class="score-side">IA <strong id="score-machine">0</strong></span>
         </div>
@@ -28,14 +28,13 @@
 
       <section class="game" aria-labelledby="game-title">
         <div class="eyebrow">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="model-status">PRIMEIRA RODADA</span>
+          <span id="model-status">Primeira rodada</span>
           <span class="eyebrow-separator" aria-hidden="true">/</span>
-          <span>RODADA <b id="round-number">01</b></span>
+          <span>Rodada <b id="round-number">01</b></span>
         </div>
 
-        <h1 id="game-title">O que você<br /><span>vai escolher?</span></h1>
-        <p class="instruction" id="instruction">Ela tenta prever. O palpite só aparece depois do seu clique.</p>
+        <h1 id="game-title">Pedra, papel,<br /><span>tesoura?</span></h1>
+        <p class="instruction" id="instruction">Escolhe uma. Eu tento adivinhar a sua próxima jogada.</p>
 
         <div class="choices" role="group" aria-label="Escolha pedra, papel ou tesoura">
           <button class="choice" type="button" data-move="pedra" aria-label="Escolher pedra">
@@ -72,6 +71,10 @@
           <span class="reflection" id="reflection">Coincidência, hábito — ou escolha?</span>
         </section>
       </section>
+      <footer class="page-footer">
+        <span>Gabriel Lúcio</span>
+        <a href="https://github.com/gabrielaraujo-eng" target="_blank" rel="noopener noreferrer">github.com/gabrielaraujo-eng</a>
+      </footer>
     </main>
   </body>
 </html>
