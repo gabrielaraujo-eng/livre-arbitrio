@@ -6,6 +6,7 @@
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/livre-arbitrio)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/livre-arbitrio)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/livre-arbitrio)
+![Link Checker](https://github.com/gabrielaraujo-eng/livre-arbitrio/actions/workflows/link-checker.yml/badge.svg)
 
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/livre-arbitrio/">
