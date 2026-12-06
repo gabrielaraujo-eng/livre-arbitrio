@@ -1,6 +1,7 @@
 # Livre-arbítrio
 
 > Pedra, papel e tesoura no navegador, contra uma IA que aprende seus padrões. Feito com HTML, CSS e JavaScript puros.
+![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/livre-arbitrio)
 
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/livre-arbitrio/">
